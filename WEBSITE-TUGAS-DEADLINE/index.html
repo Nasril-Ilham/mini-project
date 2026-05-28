@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager - List Tugas</title>
+    <!-- MENGGUNAKAN CDN TAILWIND CSS PLAYGROUND -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Menghubungkan html dengan js -->
+    <script src="index.js" defer></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .input-field {
+            transition: all 0.3s ease;
+            border: 2px solid #e0e7ff;
+        }
+        
+        .input-field:focus {
+            border-color: #818cf8;
+            box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.1);
+            outline: none;
+        }
+        
+        .btn-primary {
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(99, 102, 241, 0.3);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        .task-item {
+            transition: all 0.3s ease;
+        }
+        
+        .task-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="flex min-h-screen flex-col items-center justify-start p-6 font-sans">
+
+    <div class="w-full max-w-4xl">
+        <!-- Header Section -->
+        <div class="mb-4 text-center">
+            <h1 class="text-5xl font-bold mb-1 p-4 bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+                Task Manager
+            </h1>
+            <p class="text-gray-600 text-lg">Kelola tugas dan deadline Anda dengan mudah</p>
+        </div>
+
+        <!-- Main Card -->
+        <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+            
+            <!-- Input Section -->
+            <div class="bg-gradient-to-r from-indigo-50 to-purple-50 p-8 border-b border-indigo-100">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Tambah Tugas Baru</h2>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Nama Dosen</label>
+                        <input type="text" id="dosenInput" class="input-field w-full py-3 px-4 rounded-xl bg-white text-gray-800 placeholder-gray-400" placeholder="Contoh: Pak Rahmad" />
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Level</label>
+                            <input type="text" id="levelInput" class="input-field w-full py-3 px-4 rounded-xl bg-white text-gray-800 placeholder-gray-400" placeholder="easy/medium/hard" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Deadline</label>
+                            <input type="date" id="deadlineInput" class="input-field w-full py-3 px-4 rounded-xl bg-white text-gray-800" />
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Deskripsi Tugas</label>
+                        <input type="text" id="itemTextInput" class="input-field w-full py-3 px-4 rounded-xl bg-white text-gray-800 placeholder-gray-400" placeholder="Deskripsikan tugas Anda..." />
+                    </div>
+                    
+                    <button class="btn-primary w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold py-3 px-6 rounded-xl hover:shadow-lg" id="addItemButton">
+                        ✨ Tambah Tugas
+                    </button>
+                </div>
+            </div>
+
+            <!-- List Section -->
+            <div class="p-8 bg-gray-50">
+                
+                <div class="list" id="list" class="space-y-3">
+                    <!-- List items akan ditambahkan di sini -->
+                </div>
+                
+                <div id="emptyState" class="text-center py-12">
+                    <p class="text-gray-500 text-lg">📭 Belum ada tugas. Mulai tambahkan tugas baru!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
